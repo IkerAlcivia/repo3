@@ -6,28 +6,27 @@ import proyecto3.Tarea;
 
 
 public class GestorTareas {
-
     private ExecutorService executor;
-    private List<Tarea> tareas = new ArrayList<>();
+    private List<Operacion> operaciones = new ArrayList<>();
 
     public GestorTareas(int numHilos) {
         executor = Executors.newFixedThreadPool(numHilos);
     }
 
-    public void agregarTarea(Tarea tarea) {
-        tareas.add(tarea);
-        executor.submit(tarea);
+    public void agregarOperacion(Operacion op) {
+        operaciones.add(op);
+        op.ejecutarTodas(executor);
     }
 
     public void pausarTodas() {
-        for (Tarea t : tareas) {
-            t.pausar();
+        for (Operacion op : operaciones) {
+            op.pausarTodas();
         }
     }
 
     public void reanudarTodas() {
-        for (Tarea t : tareas) {
-            t.reanudar();
+        for (Operacion op : operaciones) {
+            op.reanudarTodas();
         }
     }
 
